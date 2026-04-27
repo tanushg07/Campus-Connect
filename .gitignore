@@ -1,0 +1,14 @@
+# Node / Vite
+client/node_modules/
+client/dist/
+
+# Python
+server/__pycache__/
+server/**/*.pyc
+server/*.db
+server/database.db
+server/.venv/
+
+# Environment files
+.env
+.env.*

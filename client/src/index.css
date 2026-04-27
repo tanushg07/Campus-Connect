@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #0a0a14;
+    --surface: #12121f;
+    --surface2: #1a1a2e;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0f0f8;
+    --text-muted: #8888aa;
+    --brand: #6366f1;
+    --brand-light: #818cf8;
+    --accent-orange: #ff6b35;
+    --accent-pink: #ff3d7f;
+    --accent-cyan: #00d4ff;
+    --accent-green: #00c896;
+  }
+  .light {
+    --bg: #f5f5ff;
+    --surface: #ffffff;
+    --surface2: #eef0ff;
+    --border: rgba(0,0,0,0.08);
+    --text: #0a0a14;
+    --text-muted: #6b6b8a;
+  }
+  body { background: var(--bg); color: var(--text); }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+  }
+  .glass-light {
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .glow { box-shadow: 0 0 40px rgba(99,102,241,0.3); }
+  .glow-sm { box-shadow: 0 0 20px rgba(99,102,241,0.2); }
+  .btn-primary {
+    @apply bg-indigo-500 hover:bg-indigo-400 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 active:scale-95;
+  }
+  .btn-ghost {
+    @apply border border-white/10 hover:bg-white/5 text-white font-medium px-6 py-3 rounded-xl transition-all duration-200;
+  }
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-indigo-500/60 focus:bg-white/8 transition-all;
+  }
+  .tag {
+    @apply text-xs font-medium px-3 py-1 rounded-full border;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.3); border-radius: 2px; }
+
+/* Noise texture overlay */
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
